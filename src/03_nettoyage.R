@@ -17,6 +17,17 @@ loto <- loto |> select(-contains("second_tirage"),
                             -devise,
                             -...50)
 
+bucket_name <- "claurendeau"
+
+aws.s3::s3write_using(
+  loto,
+  FUN = readr::write_csv,
+  object = "loto.csv",
+  bucket = bucket_name,
+  opts = list("region" = "")
+)
+
+
 numeros <- loto |>
   tidyr::pivot_longer(
     cols = starts_with("boule_"),
@@ -30,3 +41,5 @@ numeros <- loto |>
 
 numeros |>
   arrange(derniere_sortie)
+
+

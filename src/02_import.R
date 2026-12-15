@@ -9,10 +9,3 @@ loto_raw <- aws.s3::s3read_using(
   locale = readr::locale(decimal_mark = ","),
   opts = list("region" = "")
 )
-
-aws.s3::s3write_using(
-  loto,
-  FUN = readr::write_csv,
-  object = "loto.csv",
-  bucket = bucket_name
-)
